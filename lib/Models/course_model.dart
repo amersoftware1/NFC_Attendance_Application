@@ -1,4 +1,4 @@
-import 'package:nfc_attendace_app/Models/student.dart';
+import 'package:nfc_attendace_app/Models/student_model.dart';
 
 class CourseModel {
   final String name;

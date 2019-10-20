@@ -1,4 +1,4 @@
-import '../Models/student.dart';
+import '../Models/student_model.dart';
 
 import 'dart:math';
 

@@ -17,7 +17,7 @@ class _CoursesListview extends State<CoursesHistoryListview> {
       padding: const EdgeInsets.all(20.0),
       child: ListView.builder(
         itemCount: cards.length,
-        itemBuilder: (_, index) => CourseHistoryCard(),
+        itemBuilder: (_, index) => Placeholder(),
       ),
     );
   }

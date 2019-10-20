@@ -13,18 +13,25 @@ class _StudentsCounterState extends State<StudentsCounter> {
     return Row(
       mainAxisSize: .min,
       children: [
-        CustomContainer(),
+        CustomContainer(title: "Present", counter: 0),
         Spacer(),
-        CustomContainer(),
+        CustomContainer(title: "absent", counter: 0),
         Spacer(),
-        CustomContainer(),
+        CustomContainer(title: "Total", counter: 0),
       ],
     );
   }
 }
 
 class CustomContainer extends StatelessWidget {
-  const CustomContainer({super.key});
+  final String title;
+  final int counter;
+
+  const CustomContainer({
+    super.key,
+    required this.title,
+    required this.counter,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +47,7 @@ class CustomContainer extends StatelessWidget {
         child: Center(
           child: Column(
             mainAxisSize: .min,
-            children: [Text("X"), Text("Word")],
+            children: [Text(counter.toString()), Text(title)],
           ),
         ),
       ),
