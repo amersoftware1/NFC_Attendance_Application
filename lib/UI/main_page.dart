@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:first_sprint_version_demo/Logic/nfc_scanner.dart';
+import 'package:first_sprint_version_demo/Models/student.dart';
 
 import 'Custom/custom_table.dart';
 
@@ -14,6 +15,7 @@ class MainPage extends StatefulWidget {
 
 class _MainPage extends State<MainPage> {
   String? _uid;
+  List<Student> students = [];
 
   Future<void> readCard() async {
     _uid = await NfcScanner.poll();
@@ -35,6 +37,7 @@ class _MainPage extends State<MainPage> {
               },
               child: Text('Scan NFC Card'),
             ),
+            CustomTable(students: []),
           ],
         ),
       ),
