@@ -1,4 +1,4 @@
-import 'package:first_sprint_version_demo/AccessLayer/database_manager.dart';
+import '../AccessLayer/database_manager.dart';
 
 typedef Dbm = DatabaseManager;
 

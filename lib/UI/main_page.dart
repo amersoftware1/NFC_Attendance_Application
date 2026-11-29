@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:first_sprint_version_demo/Logic/nfc_scanner.dart';
-import 'package:first_sprint_version_demo/Models/student.dart';
+
+import '../Logic/nfc_scanner.dart';
+import '../Models/student.dart';
+import '../Logic/insert_student.dart';
 
 import 'Custom/custom_table.dart';
 
@@ -15,11 +17,17 @@ class MainPage extends StatefulWidget {
 
 class _MainPage extends State<MainPage> {
   String? _uid;
-  List<Student> students = [];
 
   Future<void> readCard() async {
-    _uid = await NfcScanner.poll();
-    setState(() {});
+    try {
+      _uid = await NfcScanner.poll();
+      InsertStudent.insertIntoDB(_uid, "Placeholder");
+      Student.scannedList.add(Student(id: _uid!, name: "placeholder"));
+    } catch (e) {
+      print(e);
+    } finally {
+      setState(() {});
+    }
   }
 
   @override
@@ -30,14 +38,18 @@ class _MainPage extends State<MainPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text("the Scanned ID: $_uid"),
+            Text("Last Scanned ID: $_uid"),
+            SizedBox(height: 50),
             ElevatedButton(
               onPressed: () async {
                 await readCard();
               },
               child: Text('Scan NFC Card'),
             ),
-            CustomTable(students: []),
+            Visibility(
+              visible: Student.scannedList == [] ? true : false,
+              child: CustomTable(students: Student.scannedList),
+            ),
           ],
         ),
       ),

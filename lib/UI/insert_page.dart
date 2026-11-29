@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:first_sprint_version_demo/Logic/insert_student.dart';
+
+import '../Logic/insert_student.dart';
 
 class InsertPage extends StatelessWidget {
   InsertPage({super.key});
