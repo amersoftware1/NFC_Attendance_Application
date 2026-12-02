@@ -10,12 +10,16 @@ class CustomTable extends StatelessWidget {
     return Table(
       border: TableBorder.all(color: Colors.grey),
       children: [
-        const TableRow(
-          children: [
-            Padding(padding: EdgeInsets.all(10), child: Text('ID')),
-            Padding(padding: EdgeInsets.all(10), child: Text('Name')),
-          ],
-        ),
+        ...List.generate(StudentsAttributes.values.length, (index) {
+          return TableRow(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: Text("${StudentsAttributes.values.elementAt(index)}"),
+              ),
+            ],
+          );
+        }),
 
         ...List.generate(students.length, (index) {
           return TableRow(
