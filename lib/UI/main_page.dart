@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:first_sprint_version_demo/Models/student.dart';
 
 import '../Logic/barrel.dart';
-import 'Custom/custom_scan_button.dart';
 import 'Custom/custom_table.dart';
 
 class MainPage extends StatefulWidget {
@@ -16,17 +15,33 @@ class MainPage extends StatefulWidget {
 
 class _MainPage extends State<MainPage> {
   String? _uid;
+  bool? nfcStatus;
   List<Student> students = StudentService.getAllScannedStudents();
 
   Future<void> readCard() async {
-    _uid = await NfcService.poll();
-    setState(() {});
+    var uid = await NfcService.poll();
+    setState(() {
+      _uid = uid;
+    });
+  }
+
+  void getNfcStatus() async {
+    var status = await NfcService.getNfcStatus();
+    setState(() {
+      nfcStatus = status;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getNfcStatus();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Center(child: Text('Scanner Demo'))),
+      appBar: AppBar(title: Center(child: Text('NFC Status: $nfcStatus'))),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -36,8 +51,9 @@ class _MainPage extends State<MainPage> {
               onPressed: () async {
                 await readCard();
               },
-              child: CustomScanButton(),
+              child: Text("Start Scanning"),
             ),
+
             CustomTable(students: students),
           ],
         ),

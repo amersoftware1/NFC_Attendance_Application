@@ -9,13 +9,13 @@ class NfcService {
     }
   }
 
-  static Future<String?> poll() async {
+  static Future<String> poll() async {
     String uid;
     try {
       NFCTag nfcTag = await FlutterNfcKit.poll();
       uid = nfcTag.id;
     } catch (e) {
-      return null;
+      throw Exception("no uid was polled");
     } finally {
       await FlutterNfcKit.finish();
     }
