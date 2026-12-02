@@ -10,6 +10,10 @@ class StudentService {
     return student;
   }
 
+  static void insertStudent(String uid) {
+    _repo.add(Student(id: "PlaceHolder", name: "PlaceHolder", uid: uid));
+  }
+
   static List<Student> getAllScannedStudents() {
     return _repo;
   }

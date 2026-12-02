@@ -17,8 +17,8 @@ class CustomTable extends StatelessWidget {
       children: [
         TableRow(
           children: [
-            Padding(padding: const EdgeInsets.all(10), child: Text("Name")),
             Padding(padding: const EdgeInsets.all(10), child: Text("ID")),
+            Padding(padding: const EdgeInsets.all(10), child: Text("Name")),
             Padding(padding: const EdgeInsets.all(10), child: Text("UID")),
           ],
         ),

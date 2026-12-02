@@ -20,6 +20,7 @@ class _MainPage extends State<MainPage> {
 
   Future<void> readCard() async {
     var uid = await NfcService.poll();
+    StudentService.insertStudent(uid);
     setState(() {
       _uid = uid;
     });
