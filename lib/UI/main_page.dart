@@ -19,11 +19,18 @@ class _MainPage extends State<MainPage> {
   List<Student> students = [];
 
   Future<void> readCard() async {
-    var uid = await NfcService.poll();
-    StudentService.insertStudent(uid);
-    setState(() {
-      _uid = uid;
-    });
+    late String uid;
+    try {
+      uid = await NfcService.poll();
+      StudentService.insertStudent(uid);
+    } catch (e) {
+      print(e);
+    } finally {
+      setState(() {
+        _uid = uid;
+        getScannedStudents();
+      });
+    }
   }
 
   void getNfcStatus() async {

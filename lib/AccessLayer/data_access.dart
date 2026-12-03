@@ -16,7 +16,6 @@ class DataBase {
   }
 
   static Future<void> addStudent(Student student) async {
-    await db.delete('Students');
     await db.insert('Students', {
       "S_id": student.id,
       "U_id": student.uid,
