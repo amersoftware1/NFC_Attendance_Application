@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:first_sprint_version_demo/Models/student.dart';
 
-class CustomTable extends StatelessWidget {
+class CustomTable extends StatefulWidget {
   final List<Student> students;
   const CustomTable({super.key, required this.students});
 
+  @override
+  State<CustomTable> createState() {
+    return _CustomTable();
+  }
+}
+
+class _CustomTable extends State<CustomTable> {
   @override
   Widget build(BuildContext context) {
     return Table(
@@ -23,20 +30,20 @@ class CustomTable extends StatelessWidget {
           ],
         ),
 
-        ...List.generate(students.length, (index) {
+        ...List.generate(widget.students.length, (index) {
           return TableRow(
             children: [
               Padding(
                 padding: const EdgeInsets.all(10),
-                child: Text(students[index].id),
+                child: Text(widget.students[index].id),
               ),
               Padding(
                 padding: const EdgeInsets.all(10),
-                child: Text(students[index].name),
+                child: Text(widget.students[index].name),
               ),
               Padding(
                 padding: const EdgeInsets.all(10),
-                child: Text(students[index].uid),
+                child: Text(widget.students[index].uid),
               ),
             ],
           );

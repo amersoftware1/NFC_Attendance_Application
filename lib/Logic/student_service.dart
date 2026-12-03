@@ -1,8 +1,8 @@
 import '../Models/student.dart';
-import '../AccessLayer/student_repo.dart';
+import '../AccessLayer/data_access.dart';
 
 class StudentService {
-  static final _repo = StudentRepo.students;
+  static final _repo = [];
 
   static Student getStudentByUid(String uid) {
     Student student = _repo.firstWhere((element) => element.uid == uid);
@@ -10,11 +10,11 @@ class StudentService {
     return student;
   }
 
-  static void insertStudent(String uid) {
-    _repo.add(Student(id: "PlaceHolder", name: "PlaceHolder", uid: uid));
+  static void insertStudent(String uid) async {
+    await DataBase.addStudent(Student(id: '490', name: "Blitz", uid: uid));
   }
 
-  static List<Student> getAllScannedStudents() {
-    return _repo;
+  static Future<List<Student>> getAllScannedStudents() async {
+    return await DataBase.fetch();
   }
 }

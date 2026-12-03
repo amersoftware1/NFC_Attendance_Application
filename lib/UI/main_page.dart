@@ -16,7 +16,7 @@ class MainPage extends StatefulWidget {
 class _MainPage extends State<MainPage> {
   String? _uid;
   bool? nfcStatus;
-  List<Student> students = StudentService.getAllScannedStudents();
+  List<Student> students = [];
 
   Future<void> readCard() async {
     var uid = await NfcService.poll();
@@ -33,10 +33,15 @@ class _MainPage extends State<MainPage> {
     });
   }
 
+  void getScannedStudents() async {
+    students = await StudentService.getAllScannedStudents();
+  }
+
   @override
   void initState() {
     super.initState();
     getNfcStatus();
+    getScannedStudents();
   }
 
   @override
