@@ -10,7 +10,9 @@ class DataBase {
       'Attendance.db', // relative to getDatabasesPath()
       version: 1,
       onCreate: (db, version) => db.execute(
-        'CREATE TABLE Students (S_id INTEGER PRIMARY KEY,U_id INTEGER NOT NULL, Name TEXT NOT NULL)',
+        '''CREATE TABLE Students (S_id INTEGER PRIMARY KEY,U_id INTEGER NOT NULL, Name TEXT NOT NULL)
+        CREATE TABLE Course (C_id INTEGER PRIMARY KEY,Name TEXT NOT NULL )
+        CREATE TABLE Enrolled (C_Id INTEGER PRIMARY KEY , S_id INTEGER PRIMARY KEY )''',
       ),
     );
   }

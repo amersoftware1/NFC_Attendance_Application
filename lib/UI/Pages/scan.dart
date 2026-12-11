@@ -1,19 +1,22 @@
+import 'package:first_sprint_version_demo/Models/course_model.dart';
 import 'package:flutter/material.dart';
 import 'package:first_sprint_version_demo/Models/student.dart';
 
-import '../Logic/barrel.dart';
-import 'Custom/custom_table.dart';
+import '../Custom/custom_table.dart';
+import '../../Logic/student_service.dart';
+import '../../Logic/nfc_service.dart';
 
-class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+class ScanPage extends StatefulWidget {
+  final CourseModel course;
+  const ScanPage({super.key, required this.course});
 
   @override
   State<StatefulWidget> createState() {
-    return _MainPage();
+    return _ScanPage();
   }
 }
 
-class _MainPage extends State<MainPage> {
+class _ScanPage extends State<ScanPage> {
   String? _uid;
   bool? nfcStatus;
   List<Student> students = [];
@@ -54,7 +57,7 @@ class _MainPage extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Center(child: Text('NFC Status: $nfcStatus'))),
+      appBar: AppBar(title: Center(child: Text(widget.course.name))),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
