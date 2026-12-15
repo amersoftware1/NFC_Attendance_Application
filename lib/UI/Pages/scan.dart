@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:first_sprint_version_demo/Models/student.dart';
 
 import '../Custom/custom_table.dart';
-import '../../Logic/student_service.dart';
+
 import '../../Logic/nfc_service.dart';
 
 class ScanPage extends StatefulWidget {
@@ -25,13 +25,11 @@ class _ScanPage extends State<ScanPage> {
     late String uid;
     try {
       uid = await NfcService.poll();
-      StudentService.insertStudent(uid);
     } catch (e) {
       print(e);
     } finally {
       setState(() {
         _uid = uid;
-        getScannedStudents();
       });
     }
   }
@@ -43,15 +41,10 @@ class _ScanPage extends State<ScanPage> {
     });
   }
 
-  void getScannedStudents() async {
-    students = await StudentService.getAllScannedStudents();
-  }
-
   @override
   void initState() {
     super.initState();
     getNfcStatus();
-    getScannedStudents();
   }
 
   @override
@@ -60,7 +53,8 @@ class _ScanPage extends State<ScanPage> {
       appBar: AppBar(title: Center(child: Text(widget.course.name))),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: .center,
+          mainAxisAlignment: .center,
           children: [
             Text("the Scanned ID: $_uid"),
             ElevatedButton(

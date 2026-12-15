@@ -1,3 +1,4 @@
+import 'package:first_sprint_version_demo/Logic/course_service.dart';
 import 'package:first_sprint_version_demo/Models/course_model.dart';
 import 'package:flutter/material.dart';
 
@@ -15,6 +16,19 @@ class CoursesPage extends StatefulWidget {
 }
 
 class _CoursesPage extends State<CoursesPage> {
+  List<String> coursesToShow = [];
+
+  @override
+  void initState() {
+    super.initState();
+    loadCourses();
+  }
+
+  Future<void> loadCourses() async {
+    coursesToShow = await CoursesService.getAllCoursesNames();
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,12 +39,14 @@ class _CoursesPage extends State<CoursesPage> {
           Column(
             crossAxisAlignment: .start,
             children: [
-              ...List.generate(10, (index) => CourseCard.empty()),
-              CourseCard(
-                course: CourseModel(
-                  name: "C++",
-                  section: '2',
-                  enrolledStudents: [],
+              ...List.generate(
+                coursesToShow.length,
+                (index) => CourseCard(
+                  course: CourseModel(
+                    name: coursesToShow[index],
+                    section: "1",
+                    enrolledStudents: [],
+                  ),
                 ),
               ),
             ],

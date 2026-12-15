@@ -6,6 +6,7 @@ import '../../Models/course_model.dart';
 class CourseCard extends StatelessWidget {
   final CourseModel course;
   const CourseCard({super.key, required this.course});
+  // Temporary constructor
   const CourseCard.empty({
     super.key,
     this.course = const CourseModel(
@@ -36,7 +37,7 @@ class CourseCard extends StatelessWidget {
                 SizedBox(
                   width: 64,
                   height: 64,
-                  child: Icon(course.courseIcon, size: 36.0),
+                  child: Icon(Icons.bookmark, size: 60.0),
                 ),
                 SizedBox(width: 24),
                 Column(

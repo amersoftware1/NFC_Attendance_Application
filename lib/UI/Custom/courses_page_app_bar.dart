@@ -1,3 +1,4 @@
+import 'package:first_sprint_version_demo/AccessLayer/courses_data.dart';
 import 'package:flutter/material.dart';
 
 import '../Pages/history.dart';
@@ -38,6 +39,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 void showCreateCourseDialog(BuildContext context) {
+  var courseCont = TextEditingController();
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -45,6 +47,7 @@ void showCreateCourseDialog(BuildContext context) {
         title: Text('Create Course'),
         actions: [
           TextField(
+            controller: courseCont,
             decoration: InputDecoration(
               border: OutlineInputBorder(),
               hintText: 'Course Name',
@@ -59,7 +62,10 @@ void showCreateCourseDialog(BuildContext context) {
           Row(
             children: [
               TextButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: () {
+                  CoursesData.saveCourse([courseCont.text]);
+                  Navigator.pop(context);
+                },
                 child: Text('Create'),
               ),
               TextButton(
