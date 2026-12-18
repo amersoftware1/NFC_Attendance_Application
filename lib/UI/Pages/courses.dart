@@ -16,7 +16,7 @@ class CoursesPage extends StatefulWidget {
 }
 
 class _CoursesPage extends State<CoursesPage> {
-  List<String> coursesToShow = [];
+  List<CourseModel> coursesToShow = [];
 
   @override
   void initState() {
@@ -41,13 +41,7 @@ class _CoursesPage extends State<CoursesPage> {
             children: [
               ...List.generate(
                 coursesToShow.length,
-                (index) => CourseCard(
-                  course: CourseModel(
-                    name: coursesToShow[index],
-                    section: "1",
-                    enrolledStudents: [],
-                  ),
-                ),
+                (index) => CourseCard(course: coursesToShow[index]),
               ),
             ],
           ),

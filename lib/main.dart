@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'UI/Pages/courses.dart';
-import 'AccessLayer/courses_data.dart';
+import 'UI/Custom/student_card.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(MaterialApp(debugShowCheckedModeBanner: false, home: CoursesPage()));
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(body: Center(child: StudentCard())),
+    ),
+  );
 }

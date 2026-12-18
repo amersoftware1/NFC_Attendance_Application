@@ -30,6 +30,7 @@ class _ScanPage extends State<ScanPage> {
     } finally {
       setState(() {
         _uid = uid;
+        students.add(Student(id: "PlaceHolder", name: "PlaceHolder", uid: uid));
       });
     }
   }
