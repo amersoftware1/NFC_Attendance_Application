@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "D:/Projects/Programming/first_sprint_version_demo/windows"
+    "cmake.sourceDirectory": "D:/Projects/Programming/first_sprint_version_demo/windows",
+    "cmake.ignoreCMakeListsMissing": true
 }

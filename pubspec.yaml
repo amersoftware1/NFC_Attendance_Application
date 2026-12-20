@@ -10,9 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_nfc_kit: ^3.6.2
-  sqlite3: ^2.4.0
- 
-
+  json_serializable: ^6.15.2
+  json_annotation: ^4.12.0
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -20,3 +20,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+  - assets/courses.json
