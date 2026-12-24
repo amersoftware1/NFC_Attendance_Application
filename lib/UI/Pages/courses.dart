@@ -1,10 +1,9 @@
-import 'package:first_sprint_version_demo/Logic/course_service.dart';
-import 'package:first_sprint_version_demo/Models/course_model.dart';
+import 'package:nfc_attendace_app/Repositories/course_service.dart';
+import 'package:nfc_attendace_app/Models/course_model.dart';
 import 'package:flutter/material.dart';
 
 import '../Custom/courses_page_app_bar.dart';
 import '../Custom/course_card.dart';
-import '../Custom/custom_bottom_navigation_bar.dart';
 
 class CoursesPage extends StatefulWidget {
   const CoursesPage({super.key});
@@ -33,7 +32,6 @@ class _CoursesPage extends State<CoursesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(),
-      bottomNavigationBar: CustomBottomNavigationBar(),
       body: ListView(
         children: [
           Column(

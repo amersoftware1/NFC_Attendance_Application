@@ -1,4 +1,4 @@
-package com.example.first_sprint_version_demo
+package com.amer.nfc_attendace_app
 
 import io.flutter.embedding.android.FlutterActivity
 

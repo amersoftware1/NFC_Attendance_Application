@@ -1,4 +1,4 @@
-import 'package:first_sprint_version_demo/UI/Pages/scan.dart';
+import 'package:nfc_attendace_app/UI/Pages/scan.dart';
 import 'package:flutter/material.dart';
 
 import '../../Models/course_model.dart';

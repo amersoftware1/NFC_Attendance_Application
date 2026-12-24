@@ -1,6 +1,7 @@
-import 'package:first_sprint_version_demo/Models/course_model.dart';
+import 'package:nfc_attendace_app/Models/course_model.dart';
 
-import '../AccessLayer/courses_data.dart';
+import '../DataBase/courses_data.dart';
+import '../DataBase/courses_db.dart';
 
 class CoursesService {
   static Future<List<CourseModel>> getAllCoursesNames() async {
@@ -16,5 +17,9 @@ class CoursesService {
       );
     }
     return myCourses;
+  }
+
+  static Future<List<String>> getAllCourses() async {
+    return [];
   }
 }

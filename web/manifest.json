@@ -1,6 +1,6 @@
 {
-    "name": "first_sprint_version_demo",
-    "short_name": "first_sprint_version_demo",
+    "name": "nfc_attendace_app",
+    "short_name": "nfc_attendace_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

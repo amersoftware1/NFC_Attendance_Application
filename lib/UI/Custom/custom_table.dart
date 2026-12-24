@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:first_sprint_version_demo/Models/student.dart';
+import 'package:nfc_attendace_app/Models/student.dart';
 
 class CustomTable extends StatefulWidget {
   final List<Student> students;

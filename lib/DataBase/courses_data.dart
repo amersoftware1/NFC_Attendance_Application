@@ -3,8 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-//import 'dart:io';
-
 class CoursesData {
   static Future<dynamic> getCourses() async {
     // File file = File(r"assets\courses.json");

@@ -16,4 +16,9 @@ class CourseModel {
       enrolledStudents: json['enrolledStudents'] as List<String>,
     );
   }
+
+  @override
+  String toString() {
+    return "name: $name , section :$section , students: $enrolledStudents";
+  }
 }

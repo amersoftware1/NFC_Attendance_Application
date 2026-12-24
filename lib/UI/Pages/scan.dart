@@ -1,10 +1,10 @@
-import 'package:first_sprint_version_demo/Models/course_model.dart';
+import 'package:nfc_attendace_app/Models/course_model.dart';
 import 'package:flutter/material.dart';
-import 'package:first_sprint_version_demo/Models/student.dart';
+import 'package:nfc_attendace_app/Models/student.dart';
 
 import '../Custom/custom_table.dart';
 
-import '../../Logic/nfc_service.dart';
+import '../../Repositories/nfc_service.dart';
 
 class ScanPage extends StatefulWidget {
   final CourseModel course;

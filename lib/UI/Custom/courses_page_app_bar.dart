@@ -1,5 +1,7 @@
-import 'package:first_sprint_version_demo/AccessLayer/courses_data.dart';
+import 'package:nfc_attendace_app/DataBase/courses_data.dart';
 import 'package:flutter/material.dart';
+import 'package:nfc_attendace_app/DataBase/courses_db.dart';
+import 'package:nfc_attendace_app/Models/course_model.dart';
 
 import '../Pages/history.dart';
 
@@ -40,6 +42,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 void showCreateCourseDialog(BuildContext context) {
   var courseCont = TextEditingController();
+  var sectionCont = TextEditingController();
+
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -54,6 +58,7 @@ void showCreateCourseDialog(BuildContext context) {
             ),
           ),
           TextField(
+            controller: sectionCont,
             decoration: InputDecoration(
               border: OutlineInputBorder(),
               hintText: 'Section',
@@ -62,8 +67,16 @@ void showCreateCourseDialog(BuildContext context) {
           Row(
             children: [
               TextButton(
-                onPressed: () {
-                  CoursesData.saveCourse([courseCont.text]);
+                onPressed: () async {
+                  CoursesDb db = CoursesDb();
+                  await db.initDb();
+                  await db.insertCourse(
+                    CourseModel(
+                      name: courseCont.text,
+                      section: sectionCont.text,
+                      enrolledStudents: [],
+                    ),
+                  );
                   Navigator.pop(context);
                 },
                 child: Text('Create'),
