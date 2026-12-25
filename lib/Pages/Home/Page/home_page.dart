@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nfc_attendace_app/Models/course_model.dart';
+import 'package:nfc_attendace_app/Pages/Home/Controller/home_page_controller.dart';
+import 'package:nfc_attendace_app/Pages/Home/UI/add_course_dialog.dart';
 import 'package:nfc_attendace_app/Pages/Home/UI/app_bar.dart';
 import 'package:nfc_attendace_app/Pages/Home/UI/courses_listview.dart';
 import 'package:nfc_attendace_app/Pages/Home/UI/floating_action_button.dart';
@@ -11,12 +14,35 @@ class HomePage extends StatefulWidget {
 }
 
 class _MainPage extends State<HomePage> {
+  late HomePageController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = HomePageController();
+  }
+
+  void addCourse(String name, String section) {
+    controller.addCourse(
+      CourseModel(name: name, section: section, enrolledStudents: []),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PageAppBar(),
-      body: CoursesListview(courses: []),
-      floatingActionButton: PageFloatingActionButton(),
+      body: ValueListenableBuilder(
+        valueListenable: controller.getCourses(),
+        builder: (context, value, child) {
+          return CoursesListview(courses: value);
+        },
+      ),
+      bottomNavigationBar: BottomAppBar(
+        child: PageFloatingActionButton(
+          onPressedShowDialog: AddCourseDialog(action: addCourse),
+        ),
+      ),
     );
   }
 }

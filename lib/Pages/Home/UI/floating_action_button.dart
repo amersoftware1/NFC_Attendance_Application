@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 class PageFloatingActionButton extends StatelessWidget {
-  const new({super.key});
+  final Widget onPressedShowDialog;
+
+  const PageFloatingActionButton({
+    super.key,
+    required this.onPressedShowDialog,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,8 +19,8 @@ class PageFloatingActionButton extends StatelessWidget {
           backgroundColor: const Color.fromARGB(255, 255, 176, 32),
           tooltip: "Add Course",
           shape: CircleBorder(),
-
-          onPressed: () {},
+          onPressed: () =>
+              showDialog(context: context, builder: (_) => onPressedShowDialog),
           child: Icon(Icons.add, size: 25, color: Colors.black),
         ),
       ],
