@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
+import 'package:nfc_attendace_app/Pages/History/Page/History_page.dart';
 
 class CourseCard extends StatefulWidget {
   final CourseModel course;
@@ -17,7 +18,12 @@ class _CourseCard extends State<CourseCard> {
     final course = widget.course;
 
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => HistoryPage(course: course)),
+        );
+      },
       child: Card(
         child: Column(
           children: [
