@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
 import 'package:nfc_attendace_app/Pages/Home/Controller/home_page_controller.dart';
-import 'package:nfc_attendace_app/Pages/Home/UI/add_course_dialog.dart';
-import 'package:nfc_attendace_app/Pages/Home/UI/app_bar.dart';
-import 'package:nfc_attendace_app/Pages/Home/UI/courses_listview.dart';
-import 'package:nfc_attendace_app/Pages/Home/UI/floating_action_button.dart';
+import 'package:nfc_attendace_app/Pages/Home/Widgets/add_course_dialog.dart';
+import 'package:nfc_attendace_app/Pages/Home/Widgets/app_bar.dart';
+import 'package:nfc_attendace_app/Pages/Home/Widgets/courses_listview.dart';
+import 'package:nfc_attendace_app/Pages/Home/Widgets/floating_action_button.dart';
 
 class HomePage extends StatefulWidget {
   const new({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nfc_attendace_app/Pages/Home/UI/course_card.dart';
+import 'package:nfc_attendace_app/Pages/Home/Widgets/course_card.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
 
 class CoursesListview extends StatefulWidget {

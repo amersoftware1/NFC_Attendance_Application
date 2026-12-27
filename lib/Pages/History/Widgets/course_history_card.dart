@@ -6,6 +6,7 @@ class CourseHistoryCard extends Card {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      //TODO fix this monster
       onTap: () {},
       child: Card(
         shape: RoundedRectangleBorder(
