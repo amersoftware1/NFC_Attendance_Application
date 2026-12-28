@@ -49,7 +49,7 @@ app.*.map.json
 .widget_preview/
 
 #builds
-.windows
-.web
-.android
-.ios
+/windows/
+/web/
+/android/
+/ios/
