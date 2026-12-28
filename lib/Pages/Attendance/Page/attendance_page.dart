@@ -26,7 +26,7 @@ class _AttendancePage extends State<AttendancePage> {
         child: Column(
           spacing: 12,
           children: [
-            NfcStatusContainer(isNfcEnabled: true),
+            NfcStatusContainer(isNfcEnabled: false),
             StudentsCounter(),
             Expanded(
               child: AttendanceListView(

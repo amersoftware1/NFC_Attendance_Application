@@ -12,8 +12,13 @@ class _StudentsCounterState extends State<StudentsCounter> {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: .min,
-      spacing: 12,
-      children: [CustomContainer(), CustomContainer(), CustomContainer()],
+      children: [
+        CustomContainer(),
+        Spacer(),
+        CustomContainer(),
+        Spacer(),
+        CustomContainer(),
+      ],
     );
   }
 }
@@ -32,7 +37,12 @@ class CustomContainer extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(12.0),
-        child: Column(mainAxisSize: .min, children: [Text("X"), Text("Word")]),
+        child: Center(
+          child: Column(
+            mainAxisSize: .min,
+            children: [Text("X"), Text("Word")],
+          ),
+        ),
       ),
     );
   }

@@ -32,13 +32,17 @@ class _MainPage extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PageAppBar(),
-      body: ValueListenableBuilder(
-        valueListenable: controller.getCourses(),
-        builder: (context, value, child) {
-          return CoursesListview(courses: value);
-        },
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: ValueListenableBuilder(
+          valueListenable: controller.getCourses(),
+          builder: (context, value, child) {
+            return CoursesListview(courses: value);
+          },
+        ),
       ),
       bottomNavigationBar: BottomAppBar(
+        color: Colors.white,
         child: PageFloatingActionButton(
           onPressedShowDialog: AddCourseDialog(action: addCourse),
         ),
