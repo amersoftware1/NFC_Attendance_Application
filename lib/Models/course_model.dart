@@ -1,18 +1,12 @@
-import 'package:nfc_attendace_app/Models/student_model.dart';
-
 class CourseModel {
+  final String id;
   final String name;
   final String section;
-  final List<Student> enrolledStudents;
 
-  const CourseModel({
-    required this.name,
-    required this.section,
-    required this.enrolledStudents,
-  });
+  new({required this.id, required this.name, required this.section});
 
   @override
   String toString() {
-    return "name: $name , section :$section , students: $enrolledStudents";
+    return "name: $name , section :$section  , ID: $id";
   }
 }

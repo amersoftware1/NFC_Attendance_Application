@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 
-class ScanButton extends StatelessWidget {
-  const new({super.key});
+class TakeAttendanceButton extends StatelessWidget {
+  final dynamic onPressed;
+
+  const new({super.key, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: () {
+        onPressed(DateTime.now().toString());
+      },
       style: ButtonStyle(
         elevation: .all(5),
         backgroundColor: .all(const Color.fromARGB(255, 4, 24, 112)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12.0),
-        child: Text("Start Scanning", style: TextStyle(color: Colors.white)),
+        child: Text("Take Attendance", style: TextStyle(color: Colors.white)),
       ),
     );
   }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nfc_attendace_app/Models/course_model.dart';
 import 'package:nfc_attendace_app/Pages/Home/Controller/home_page_controller.dart';
 import 'package:nfc_attendace_app/Pages/Home/Widgets/add_course_dialog.dart';
 import 'package:nfc_attendace_app/Pages/Home/Widgets/app_bar.dart';
@@ -22,27 +21,41 @@ class _MainPage extends State<HomePage> {
     controller = HomePageController();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+    controller.dispose();
+  }
+
   void addCourse(String name, String section) {
-    controller.addCourse(
-      CourseModel(name: name, section: section, enrolledStudents: []),
-    );
+    controller.addCourse(name, section);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PageAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: ValueListenableBuilder(
-          valueListenable: controller.getCourses(),
-          builder: (context, value, child) {
-            return CoursesListview(courses: value);
-          },
-        ),
+
+      body: FutureBuilder(
+        future: controller.getCourses(),
+        builder: (context, asyncSnapshot) {
+          if (asyncSnapshot.hasError) {
+            return Center(child: Text("Error: ${asyncSnapshot.error}"));
+          }
+          if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          }
+
+          return ValueListenableBuilder(
+            valueListenable: asyncSnapshot.requireData,
+            builder: (context, value, child) {
+              return CoursesListview(courses: asyncSnapshot.requireData.value);
+            },
+          );
+        },
       ),
+
       bottomNavigationBar: BottomAppBar(
-        color: Colors.white,
         child: PageFloatingActionButton(
           onPressedShowDialog: AddCourseDialog(action: addCourse),
         ),

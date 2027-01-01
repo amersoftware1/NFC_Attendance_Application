@@ -15,7 +15,7 @@ class _StudentsCounterState extends State<StudentsCounter> {
       children: [
         CustomContainer(title: "Present", counter: 0),
         Spacer(),
-        CustomContainer(title: "absent", counter: 0),
+        CustomContainer(title: "Absent", counter: 0),
         Spacer(),
         CustomContainer(title: "Total", counter: 0),
       ],

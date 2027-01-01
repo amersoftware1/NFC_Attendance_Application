@@ -1,22 +1,28 @@
-import 'package:nfc_attendace_app/Models/attendance_table_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
 import 'package:nfc_attendace_app/Models/session_model.dart';
-import 'package:nfc_attendace_app/Models/student_model.dart';
+import 'package:nfc_attendace_app/Services/sessions_service.dart';
 
 class HistoryPageController {
   final CourseModel course;
+  final _sessions = ValueNotifier<List<SessionModel>>([]);
+  late SessionService sessionService;
 
-  new({required this.course});
+  HistoryPageController(this.course) {
+    sessionService = SessionService(course: course);
+  }
 
-  List<SessionModel> getCourseSessions(CourseModel course) {
-    return [
-      SessionModel(
-        date: DateTime.now(),
-        attendanceTables: AttendanceTableModel(
-          presentStudents: [Student.empty()],
-          absentStudents: [Student.empty()],
-        ),
-      ),
-    ];
+  Future<ValueNotifier<List<SessionModel>>> getSessions() async {
+    _sessions.value = [...await sessionService.getSessions()];
+    return _sessions;
+  }
+
+  void addSession(String date) {
+    sessionService.addSession(course.id, date);
+    getSessions();
+  }
+
+  void dispose() {
+    _sessions.dispose();
   }
 }

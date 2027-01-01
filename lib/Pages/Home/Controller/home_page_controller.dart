@@ -1,19 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
+import 'package:nfc_attendace_app/Services/courses_service.dart';
 
 class HomePageController {
   final _courses = ValueNotifier<List<CourseModel>>([]);
+  final CoursesService coursesService = CoursesService();
 
-  //TODO implement actual locgic for getting courses from the repository
-  ValueNotifier<List<CourseModel>> getCourses() {
+  Future<ValueNotifier<List<CourseModel>>> getCourses() async {
+    _courses.value = [...await coursesService.getCourses()];
     return _courses;
   }
 
-  void addCourse(CourseModel course) {
-    _courses.value = [..._courses.value, course];
+  void addCourse(String name, String section) {
+    coursesService.addCourse(name, section);
+    getCourses();
   }
 
-  //TODO add this to the page's dispose function using this class
   void dispose() {
     _courses.dispose();
   }

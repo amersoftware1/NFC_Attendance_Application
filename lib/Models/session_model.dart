@@ -1,8 +1,7 @@
-import 'package:nfc_attendace_app/Models/attendance_table_model.dart';
-
 class SessionModel {
-  final DateTime date;
-  final AttendanceTableModel attendanceTables;
+  final String id;
+  final String courseId;
+  final String date;
 
-  new({required this.date, required this.attendanceTables});
+  new({required this.id, required this.courseId, required this.date});
 }

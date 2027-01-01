@@ -1,17 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:nfc_attendace_app/Models/student_model.dart';
 
 class CourseHistoryCard extends Card {
-  final DateTime date;
-  final List<Student> presentStudents;
-  final List<Student> absentStudents;
+  final String date;
 
-  const new({
-    super.key,
-    required this.date,
-    required this.presentStudents,
-    required this.absentStudents,
-  });
+  const new({super.key, required this.date});
 
   @override
   Widget build(BuildContext context) {
@@ -36,15 +28,15 @@ class CourseHistoryCard extends Card {
               ),
               child: Center(child: Icon(Icons.abc)),
             ),
-            title: Text("Date: ${date.month}/${date.day}/${date.year}"),
+            title: Text("Date: $date"),
             //TODO implement attendance count logic
             subtitle: Row(
               mainAxisAlignment: .start,
               mainAxisSize: .min,
               children: [
-                Text("Present: ${presentStudents.length}"),
+                Text("Present: "),
                 SizedBox(width: 8),
-                Text("Absent: ${presentStudents.length}"),
+                Text("Absent: "),
               ],
             ),
           ),

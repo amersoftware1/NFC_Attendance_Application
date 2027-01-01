@@ -1,15 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_nfc_kit/flutter_nfc_kit.dart';
 
 class NfcService {
-  static Future<bool> getNfcStatus() async {
+  final nfcStatus = ValueNotifier<bool>(false);
+
+  Future<ValueListenable<bool>> getNfcStatus() async {
     if (await FlutterNfcKit.nfcAvailability == NFCAvailability.available) {
-      return true;
+      nfcStatus.value = true;
     } else {
-      return false;
+      nfcStatus.value = false;
     }
+    return nfcStatus;
   }
 
-  static Future<String> poll() async {
+  Future<String> poll() async {
     String uid;
     try {
       NFCTag nfcTag = await FlutterNfcKit.poll();

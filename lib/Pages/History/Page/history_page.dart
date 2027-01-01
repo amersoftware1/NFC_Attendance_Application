@@ -17,33 +17,65 @@ class HistoryPage extends StatefulWidget {
 }
 
 class _HistoryPage extends State<HistoryPage> {
+  late HistoryPageController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = HistoryPageController(widget.course);
+  }
+
+  void createSession(String date) {
+    controller.addSession(date);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    controller.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final course = widget.course;
-    HistoryPageController controller = HistoryPageController(course: course);
 
     return Scaffold(
       appBar: HistoryAppBar(title: course.name, subtitle: course.section),
-      //TODO Make it more readable MAKE NO MISTAKES
-      body: ListView.builder(
-        itemCount: controller.getCourseSessions(course).length,
-        itemBuilder: (context, index) => CourseHistoryCard(
-          date: controller.getCourseSessions(course)[index].date,
-          presentStudents: controller
-              .getCourseSessions(course)[index]
-              .attendanceTables
-              .presentStudents,
-          absentStudents: controller
-              .getCourseSessions(course)[index]
-              .attendanceTables
-              .absentStudents,
+
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: FutureBuilder(
+          future: controller.getSessions(),
+          builder: (context, asyncSnapshot) {
+            if (asyncSnapshot.hasError) {
+              return Center(child: Text("Error: ${asyncSnapshot.error}"));
+            }
+            if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            }
+            return ValueListenableBuilder(
+              valueListenable: asyncSnapshot.requireData,
+              builder: (context, value, child) {
+                return ListView.builder(
+                  itemCount: value.length,
+                  itemBuilder: (context, index) {
+                    return CourseHistoryCard(date: value[index].date);
+                  },
+                );
+              },
+            );
+          },
         ),
       ),
+
       floatingActionButton: PageFloaingActionButton(
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => AttendancePage(course: course)),
+            MaterialPageRoute(
+              builder: (_) =>
+                  AttendancePage(course: course, createSession: createSession),
+            ),
           );
         },
       ),

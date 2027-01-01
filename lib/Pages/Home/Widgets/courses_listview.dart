@@ -15,9 +15,12 @@ class _CoursesListview extends State<CoursesListview> {
   Widget build(BuildContext context) {
     final courses = widget.courses;
 
-    return ListView.builder(
-      itemCount: courses.length,
-      itemBuilder: (_, index) => CourseCard(course: courses[index]),
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: ListView.builder(
+        itemCount: courses.length,
+        itemBuilder: (_, index) => CourseCard(course: courses[index]),
+      ),
     );
   }
 }

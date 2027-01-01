@@ -70,7 +70,8 @@ class _CourseCard extends State<CourseCard> {
               contentPadding: .all(14),
               tileColor: Color.fromARGB(255, 230, 228, 223),
               leading: Text(
-                "Students: ${course.enrolledStudents.length}",
+                //TODO get number of students
+                "Students: ",
                 style: TextStyle(fontSize: 14, fontWeight: .w500),
               ),
             ),

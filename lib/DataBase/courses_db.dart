@@ -1,38 +1,19 @@
-import 'package:nfc_attendace_app/Models/course_model.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:path/path.dart';
+import 'package:nfc_attendace_app/DataBase/_database_manager.dart';
 
 class CoursesDb {
-  late final Future<Database> database;
+  final dbManager = DatabaseManager();
 
-  Future<void> initDb() async {
-    final dbPath = await getDatabasesPath();
-    database = openDatabase(
-      join('RealAttendance2.db'),
-      version: 1,
-      onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE Courses (
-            name TEXT PRIMARY KEY,
-            section VARCHAR(1) NOT NULL
-          )
-        ''');
-      },
-    );
-  }
-
-  Future<dynamic> fetchMyCourses() async {
-    var db = await database;
-    var rows = await db.query('Courses');
-
+  Future<List<Map<String, Object?>>> fetchMyCourses() async {
+    var connection = await dbManager.getDatabase();
+    var rows = await connection.query('Courses');
     return rows;
   }
 
-  Future<void> insertCourse(CourseModel course) async {
-    var db = await database;
-    await db.insert("Courses", {
-      'name': course.name,
-      'section': course.section,
+  Future<void> insertCourse(String name, String section) async {
+    var connection = await dbManager.getDatabase();
+    await connection.insert("Courses", {
+      'name': name,
+      'section': section,
     }, conflictAlgorithm: .replace);
   }
 }
