@@ -48,3 +48,7 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
+# Ignore platform folders
+/windows/
+/android/
+/ios/
