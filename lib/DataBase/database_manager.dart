@@ -3,19 +3,10 @@ import 'package:path/path.dart';
 
 //Singelton class for database connection
 class DatabaseManager {
-  static late Future<Database> _database;
-  static final DatabaseManager _instance = DatabaseManager._internal();
+  static final Future<Database> database = initDb();
 
-  //private named constructor
-  DatabaseManager._internal();
-
-  //factory constuctor, for returning the same instance everytime
-  factory DatabaseManager() {
-    return _instance;
-  }
-
-  Future<void> initDb() async {
-    _database = openDatabase(
+  static Future<Database> initDb() async {
+    return await openDatabase(
       join('Attendance.db'),
       version: 1,
       onCreate: (db, version) async {
@@ -26,13 +17,6 @@ class DatabaseManager {
         await createAttendanceTable(db);
       },
     );
-  }
-
-  Future<Database> getDatabase() async {
-    if (_database.runtimeType == Future<Database>) {
-      await initDb();
-    }
-    return _database;
   }
 }
 

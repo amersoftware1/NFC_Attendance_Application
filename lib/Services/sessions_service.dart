@@ -1,26 +1,25 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:nfc_attendace_app/DataBase/sessions_db.dart';
+import 'package:nfc_attendace_app/DataBase/data_access.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
 import 'package:nfc_attendace_app/Models/session_model.dart';
 
 class SessionService {
-  final sessionsDb = SessionsDb();
+  final sessionsDb = DatabaseAccess("Sessions");
   final CourseModel course;
 
   SessionService({required this.course});
 
   Future<List<SessionModel>> getSessions() async {
-    final sessions = await sessionsDb.fetchMySessions(course.id);
+    final sessions = await sessionsDb.getAll(
+      whereClause: "course_id = ${course.id}",
+    );
+
     return sessions.map((element) {
-      return SessionModel(
-        id: element['id'].toString(),
-        courseId: element['course_id'].toString(),
-        date: element['Date'].toString(),
-      );
+      return SessionModel.fromMap(element);
     }).toList();
   }
 
   void addSession(String courseId, String date) async {
-    await sessionsDb.insertSession(courseId, date);
+    var value = {"course_id": courseId, "Date": date};
+    await sessionsDb.insert(value);
   }
 }

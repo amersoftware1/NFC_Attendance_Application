@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nfc_attendace_app/Models/course_model.dart';
+import 'package:nfc_attendace_app/Pages/Attendance/Controller/attendance_page_controller.dart';
 import 'package:nfc_attendace_app/Pages/Attendance/Controller/nfc_service.dart';
 import 'package:nfc_attendace_app/Pages/Attendance/Widgets/attendace_app_bar.dart';
 import 'package:nfc_attendace_app/Pages/Attendance/Widgets/attendance_listview.dart';
@@ -20,11 +21,13 @@ class AttendancePage extends StatefulWidget {
 
 class _AttendancePage extends State<AttendancePage> {
   late NfcService nfcService;
+  late AttendancePageController controller;
 
   @override
   void initState() {
     super.initState();
     nfcService = NfcService();
+    controller = AttendancePageController(widget.course);
   }
 
   @override
@@ -35,6 +38,7 @@ class _AttendancePage extends State<AttendancePage> {
   @override
   Widget build(BuildContext context) {
     final course = widget.course;
+
     return Scaffold(
       appBar: AttendanceAppBar(title: course.name, subtitle: course.section),
 

@@ -4,5 +4,9 @@ class Student {
   final String uid;
 
   Student({required this.id, required this.name, required this.uid});
-  Student.empty({this.id = 'empty', this.name = 'empty', this.uid = "empty"});
+
+  Student.fromMap(Map<String, Object?> map)
+    : name = map["name"].toString(),
+      id = map["id"].toString(),
+      uid = map["uid"].toString();
 }

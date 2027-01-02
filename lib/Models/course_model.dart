@@ -5,8 +5,8 @@ class CourseModel {
 
   new({required this.id, required this.name, required this.section});
 
-  @override
-  String toString() {
-    return "name: $name , section :$section  , ID: $id";
-  }
+  CourseModel.fromMap(Map<String, Object?> map)
+    : id = map['id'].toString(),
+      name = map['name'].toString(),
+      section = map['section'].toString();
 }
