@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nfc_attendace_app/Pages/Home/Page/home_page.dart';
 
-import 'UI/Pages/courses.dart';
-import 'UI/Custom/student_card.dart';
-
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(body: Center(child: StudentCard())),
-    ),
-  );
+
+  runApp(MaterialApp(debugShowCheckedModeBanner: false, home: HomePage()));
 }

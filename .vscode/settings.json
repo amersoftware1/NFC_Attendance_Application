@@ -1,4 +1,6 @@
 {
-    "cmake.sourceDirectory": "D:/Projects/Programming/first_sprint_version_demo/windows",
-    "cmake.ignoreCMakeListsMissing": true
+    "cmake.sourceDirectory": "D:/Projects/Programming/nfc_attendace_app/windows",
+    "cmake.ignoreCMakeListsMissing": true,
+    "editor.fontFamily": "Comic Shanns Mono"
+
 }
